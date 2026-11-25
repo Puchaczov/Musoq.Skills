@@ -19,7 +19,7 @@ Pipe JSON in PowerShell:
 
 ```powershell
 '{"user":{"name":"Ada","active":true},"tags":["docs","sql"]}' |
-  musoq run (Resolve-Path -LiteralPath 'json-paths.sql').Path --from-file --format json
+  musoq run (Resolve-Path -LiteralPath 'json-paths.sql').Path --from-file --format markdown
 ```
 
 Use [execution](execution.md) for Bash quoting and typed `param(...)` binding. For CSV, `comma(path, true, 0)` reads the header; this recipe explicitly casts Amount to int. If the header differs, inspect this file's concrete source once. Keep a compile-time `let` path for this recipe.

@@ -26,6 +26,7 @@ Run a known example directly. For an unfamiliar option, read only the relevant `
 
 ## Own the session and its effects
 
+- For an unfamiliar CLI, check `musoq run --help` once before the first query. Use `--format markdown` for reading action results, replay or attach. Use `--format json` for parsers and on older installations without Markdown. Each published Markdown table is separated by a blank line.
 - Keep Watch/provider options before nested `run`, and action options such as `--from-file`, `--params-json`, and `--format` after it. Watch actions cannot consume repeatable input from `stdin`.
 - Resolve existing filesystem inputs and SQL files to absolute paths. Bind dynamic action paths with serializer-generated JSON. When embedding a path in SQL, use a raw literal such as `r'C:\temp\new\input'` and double embedded apostrophes; ordinary SQL strings interpret backslash escapes.
 - Choose trigger cadence and input scope for the actual workload. Bound output per turn and history separately. Repeated remote or model-backed queries inherit the source's costs and the user's existing authorization.

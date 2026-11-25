@@ -18,7 +18,7 @@ musoq watch state generations $stateName
 Set `$generationId` to the actual generation selected from the inspected `state generations` output, respecting any ID already supplied by the user:
 
 ```powershell
-musoq watch replay $stateName --generation $generationId --format json
+musoq watch replay $stateName --generation $generationId --format markdown
 ```
 
 Replay re-executes the action from retained captures without querying live datasources. It can fail if required history is unavailable. It does not mean that the original inputs still have those values. Omitting the generation selects the runtime's default; choose explicitly when reproducibility matters.
@@ -28,7 +28,7 @@ When the user intends to publish that replay as another generation, add `--recom
 ## Attach to committed output
 
 ```powershell
-musoq watch attach $stateName --from-beginning --once --format json
+musoq watch attach $stateName --from-beginning --once --format markdown
 ```
 
 Attach delivers already committed results. `--once` drains currently available generations and exits; without it attach can wait for future commits and needs an agreed stopping boundary. `--from-beginning` starts with the oldest retained feed-capable generation; `--after $generationId` starts exclusively after a known ID. Do not combine the two.

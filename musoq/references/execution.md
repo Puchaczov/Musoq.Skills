@@ -5,7 +5,7 @@ Resolve the SQL file and an existing provider root in the caller's directory bef
 ```powershell
 $query = (Resolve-Path -LiteralPath 'query.sql').Path
 $root = (Resolve-Path -LiteralPath './repo').Path
-musoq run $query --from-file --params-json (@{root=$root; needle="café O'Brien"} | ConvertTo-Json -Compress) --format json
+musoq run $query --from-file --params-json (@{root=$root; needle="café O'Brien"} | ConvertTo-Json -Compress) --format markdown
 ```
 
 The recipe declares `param(root: string = '.', needle: string = 'TODO')`. Bind dynamic paths with serializer-generated JSON rather than interpolating them into SQL. Pass the JSON as one argument; the serializer escapes backslashes and quotes for JSON without changing the path value. Do not manually double the backslashes in the value before serialization.
@@ -34,7 +34,7 @@ Bind the UNC value through JSON:
 ```powershell
 $query = (Resolve-Path -LiteralPath 'path.sql').Path
 $path = '\\server\share\temp\new\O''Brien café'
-musoq run $query --from-file --params-json (@{path=$path} | ConvertTo-Json -Compress) --format json
+musoq run $query --from-file --params-json (@{path=$path} | ConvertTo-Json -Compress) --format markdown
 ```
 
 `BoundPath` and `RawUncPath` return the same UNC string; `RawDrivePath` retains its backslashes and single apostrophe. This query returns strings without opening any path or contacting a network share. Keep intentional escapes in text and regex expressions unchanged; this guidance concerns filesystem path values.
@@ -47,12 +47,12 @@ Bash equivalents:
 
 ```bash
 query=$(realpath -- query.sql)
-musoq run "$query" --from-file --format json
-musoq run "$query" --from-file --params-json '{"root":"./repo","needle":"café O'"'"'Brien"}' --format json
+musoq run "$query" --from-file --format markdown
+musoq run "$query" --from-file --params-json '{"root":"./repo","needle":"café O'"'"'Brien"}' --format markdown
 json_query=$(realpath -- json-paths.sql)
-printf '%s' '{"user":{"name":"Ada"},"tags":["docs"]}' | musoq run "$json_query" --from-file --format json
+printf '%s' '{"user":{"name":"Ada"},"tags":["docs"]}' | musoq run "$json_query" --from-file --format markdown
 ```
 
 For dynamic Bash parameters, use the environment's JSON serializer and pass the resulting JSON as one argument. A quoted heredoc `<<'SQL'` preserves SQL dollar signs.
 
-JSON is useful for processing result rows; default Markdown keeps discovery responses compact. Check process exit status before consuming output. `TAKE` limits returned rows, not necessarily provider input work. A grouping/sort can still consume the full scoped source. Source discovery can read input to infer shape.
+For model inspection, request Markdown explicitly, including in a terminal. For an unfamiliar CLI, check `musoq run --help` once before execution and use JSON if Markdown is unavailable. Use `--format json` for pipelines, programmatic assertions and JSON artifacts. Input parameters and stdin retain the JSON required by the query. Check process exit status before consuming output. `TAKE` limits returned rows, not necessarily provider input work. A grouping/sort can still consume the full scoped source. Source discovery can read input to infer shape.

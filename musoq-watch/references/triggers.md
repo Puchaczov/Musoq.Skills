@@ -7,8 +7,8 @@ Examples use PowerShell. The directories referenced below must already exist. Cr
 For an authorized two-turn demonstration:
 
 ```powershell
-musoq run 'SELECT 1 AS Value FROM system.dual()' --format json
-musoq watch interval 2s --initial --fail-fast --progress run 'SELECT 1 AS Value FROM system.dual()' --format json
+musoq run 'SELECT 1 AS Value FROM system.dual()' --format markdown
+musoq watch interval 2s --initial --fail-fast --progress run 'SELECT 1 AS Value FROM system.dual()' --format markdown
 ```
 
 Expect `Value=1` in each result document. Cancel after the second completed turn. `--progress` writes lifecycle information to stderr, so an empty successful table can still be distinguished from a session that has not executed.
@@ -19,7 +19,7 @@ Interval is a fixed delay after a completed action: slow actions reduce frequenc
 
 ```powershell
 $watchRoot = (Resolve-Path -LiteralPath './incoming').Path
-musoq watch filesystem $watchRoot --recursive --include '**/*.txt' --exclude 'generated/**' --debounce 200ms --max-wait 2s --initial --fail-fast --progress run 'SELECT e.Kind, e.Subject, e.PreviousSubject, e.RequiresResync, e.Properties FROM watch.events() e' --format json
+musoq watch filesystem $watchRoot --recursive --include '**/*.txt' --exclude 'generated/**' --debounce 200ms --max-wait 2s --initial --fail-fast --progress run 'SELECT e.Kind, e.Subject, e.PreviousSubject, e.RequiresResync, e.Properties FROM watch.events() e' --format markdown
 ```
 
 An initial turn confirms execution; it is not proof of a filesystem change. After the watcher reports readiness, create or change a matching text file in the authorized input tree. Expect its path in `Subject`; rename events can include `PreviousSubject`. Cancel after the relevant changed-input result has completed. An excluded or out-of-scope file should not schedule an action.
@@ -36,8 +36,8 @@ This example uses the Search provider to observe whether `ready.flag` exists in 
 $watchRoot = (Resolve-Path -LiteralPath './incoming').Path
 $probeRoot = $watchRoot.Replace("'", "''")
 $probe = "SELECT Count(*) > 0 AS Ready FROM search.paths(r'$probeRoot', options: (scope: (include: array { 'ready.flag' }))) p"
-musoq run $probe --format json
-musoq watch query $probe --every 1s --trigger rising --initial --fail-fast --progress run 'SELECT e.Kind, e.Properties FROM watch.events() e' --format json
+musoq run $probe --format markdown
+musoq watch query $probe --every 1s --trigger rising --initial --fail-fast --progress run 'SELECT e.Kind, e.Properties FROM watch.events() e' --format markdown
 ```
 
 Start with the flag absent for a false baseline. With `--initial`, one action follows the first valid probe even when it is false. Creating the flag then produces a rising transition; leaving it unchanged does not keep running the action. Cancel at the requested boundary. The Search provider must be available; discover a missing datasource through the `musoq` skill rather than installing it implicitly.
@@ -66,8 +66,8 @@ ORDER BY p.Name
 $actionFile = (Resolve-Path -LiteralPath './snapshot.sql').Path
 $watchRoot = (Resolve-Path -LiteralPath './incoming').Path
 $actionParameters = @{root=$watchRoot} | ConvertTo-Json -Compress
-musoq run $actionFile --from-file --params-json $actionParameters --format json
-musoq watch filesystem $watchRoot --include '*.txt' --initial --fail-fast run $actionFile --from-file --params-json $actionParameters --format json
+musoq run $actionFile --from-file --params-json $actionParameters --format markdown
+musoq watch filesystem $watchRoot --include '*.txt' --initial --fail-fast run $actionFile --from-file --params-json $actionParameters --format markdown
 ```
 
 Pass JSON as one argument; do not manually double backslashes before serialization. Keep intentional SQL text/regex escapes unchanged. `TAKE` bounds returned rows and may still require scanning, sorting, or aggregating the whole scoped source. Apply the same execution ceilings and repeatable-input requirements as an ordinary `run` action.

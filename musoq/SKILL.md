@@ -47,7 +47,9 @@ Optional profiles require host support. The AI profile summary does not supply i
 
 ## Run a useful query
 
-Save SQL to a UTF-8 file and run `musoq run <absolute-path-to-query.sql> --from-file --format json`. Edit the patterns, scope, or compile-time input path below; bind dynamic roots through parameters. Resolve the SQL file path before running it; use an absolute provider root when directory or scope resolution is uncertain.
+When reading query results in the conversation, use `--format markdown`. If the local CLI version is unfamiliar, check `musoq run --help` once before running any query. If its format choices omit Markdown, use `--format json` for that installation. Choose JSON explicitly for machine parsing, comparisons and exports. `musoq get caller --format json` on supported versions explains the default for the current stdout.
+
+Save SQL to a UTF-8 file and run `musoq run <absolute-path-to-query.sql> --from-file --format markdown`. Edit the patterns, scope, or compile-time input path below; bind dynamic roots through parameters. Resolve the SQL file path before running it; use an absolute provider root when directory or scope resolution is uncertain.
 
 **Find source paths** — returns paths without reading file contents:
 
@@ -95,12 +97,12 @@ For the Search recipes declaring `root`, pass parameter values as one JSON argum
 ```powershell
 $query = (Resolve-Path -LiteralPath 'query.sql').Path
 $root = (Resolve-Path -LiteralPath '.').Path
-musoq run $query --from-file --params-json (@{root=$root} | ConvertTo-Json -Compress) --format json
+musoq run $query --from-file --params-json (@{root=$root} | ConvertTo-Json -Compress) --format markdown
 ```
 
 ```bash
 query=$(realpath -- query.sql)
-musoq run "$query" --from-file --params-json '{"root":"."}' --format json
+musoq run "$query" --from-file --params-json '{"root":"."}' --format markdown
 ```
 
 See [execution and quoting](references/execution.md) when embedding paths, passing inputs, or changing shells.

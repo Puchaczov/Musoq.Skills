@@ -5,8 +5,8 @@ Use `musoq-watch` when installed for trigger selection, rolling comparisons, sta
 Infer a duration or stopping condition from the request; ask when neither is supplied. For an authorized two-turn demonstration, validate the ordinary query and then start:
 
 ```text
-musoq run "SELECT 1 AS Value FROM system.dual()" --format json
-musoq watch interval 2s --initial --fail-fast run "SELECT 1 AS Value FROM system.dual()" --format json
+musoq run "SELECT 1 AS Value FROM system.dual()" --format markdown
+musoq watch interval 2s --initial --fail-fast run "SELECT 1 AS Value FROM system.dual()" --format markdown
 ```
 
 It emits Value=1 each turn until cancelled. Observe two completed turns and cancel through the owning process, verifying its exit. For a real trigger test, success also requires observing a relevant input change. This does not establish an unattended scheduler.

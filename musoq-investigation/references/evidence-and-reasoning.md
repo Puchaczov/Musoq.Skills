@@ -75,6 +75,8 @@ $savedQuery | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $requestPath -E
 musoq investigation evidence query --request-file $requestPath --format jsonl
 ```
 
+For reading saved rows in the conversation, use `--format markdown` when supported. With an unfamiliar CLI, check `musoq run --help` once before executing queries. Older evidence commands support `--format table` for display. Use the typed JSONL shown above for durable evidence, verification and machine consumers.
+
 Preserve the JSONL stream and verify process success and its final completion outcome, not merely the presence of row frames. Here the exact row value should be `246.9000`. Saved queries read only explicitly bound observations; ordinary source providers and ambient clock/random/UUID functions are unavailable.
 
 `rows` exposes `c0`, `c1`, etc., and zero-based `__captured_row`, preserving duplicate/unnamed original columns. Inspect original names/types through observation metadata. For heterogeneous values, use `evidence.cells('amount')`: `CapturedRow`, `ColumnOrdinal`, `Kind`, `ClrType`, `NullableValueType`, `ValueText`, and `ExactJson` expose the retained representation without coercion.

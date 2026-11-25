@@ -28,7 +28,7 @@ musoq watch state list
 $watchRoot = (Resolve-Path -LiteralPath './incoming').Path
 $actionFile = (Resolve-Path -LiteralPath './added-files.sql').Path
 $actionParameters = @{root=$watchRoot} | ConvertTo-Json -Compress
-musoq watch filesystem $watchRoot --include '*.txt' --initial --state $stateName --keep-generations 10 --keep-for 1h --max-state-bytes 64MiB --max-output-bytes 4MiB --fail-fast --progress run $actionFile --from-file --params-json $actionParameters --format json
+musoq watch filesystem $watchRoot --include '*.txt' --initial --state $stateName --keep-generations 10 --keep-for 1h --max-state-bytes 64MiB --max-output-bytes 4MiB --fail-fast --progress run $actionFile --from-file --params-json $actionParameters --format markdown
 ```
 
 For a new state, the initial result contains current text-file names compared with an empty previous relation. After readiness, adding one text file should produce its name in the next difference. Cancel after the requested observation, then inspect retained generations. Validate the base filesystem query separately with ordinary `run`; the complete action above needs Watch preparation. This example observes one directory without recursion; use `FullName` as the identity and align the trigger's recursion when comparing descendants.

@@ -37,7 +37,9 @@ For unknown formats, use `musoq-investigation` for capture, pinned evidence, cla
 
 ## Reuse a runnable fixture
 
-[Validation](references/validation.md) maps the recipes to their independently specified answers. Run a linked SQL file by absolute path with `musoq run <absolute-file.sql> --from-file --format json`. The fixture suite includes nested binary records, text variants, mixed payloads, tolerant rejection accounting, partial results, intentional strict failures and ambiguous discovery samples.
+For model inspection, run the query file with `--from-file --format markdown`. On an unfamiliar CLI, check `musoq run --help` once before executing and use JSON if Markdown is unavailable.
+
+[Validation](references/validation.md) maps the recipes to their independently specified answers. For machine comparison, run a linked SQL file by absolute path with `musoq run <absolute-file.sql> --from-file --format json`. The fixture suite includes nested binary records, text variants, mixed payloads, tolerant rejection accounting, partial results, intentional strict failures and ambiguous discovery samples.
 
 ## Deliver at the requested boundary
 
