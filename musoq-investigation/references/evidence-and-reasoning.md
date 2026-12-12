@@ -17,7 +17,7 @@ $folder = Join-Path $artifactRoot 'workspace'
 $author = 'investigating-agent'
 ```
 
-Example blocks below form one session. Save exact requests before invoking mutations. Capture native stdout and stderr separately, record `$LASTEXITCODE` immediately, then parse stdout when present. Check process status before using a successful-result shape. For a nonzero outcome, retain any parsed JSON and inspect its execution/retention or validation fields; do not discard it in a generic exception. For repeated calls, use the installed automation walkthrough's recorder or equivalent logging, including both streams and exit codes.
+Example blocks below form one synthetic session. The exact logging steps apply only to safe fixtures. For real data, follow [confidentiality guidance](confidentiality.md) before constructing requests. Select only permitted fields in the capture itself. For this fixture save exact requests before invoking mutations. Capture native stdout and stderr separately, record `$LASTEXITCODE` immediately, then parse stdout when present. Check process status before using a successful-result shape. For a nonzero outcome, retain any parsed JSON and inspect its execution/retention or validation fields; do not discard it in a generic exception. For repeated calls, use the installed automation walkthrough's recorder or equivalent logging, including both streams and exit codes.
 
 ## Create, record the oracle, capture once
 
@@ -75,9 +75,9 @@ $savedQuery | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $requestPath -E
 musoq investigation evidence query --request-file $requestPath --format jsonl
 ```
 
-For reading saved rows in the conversation, use `--format markdown` when supported. With an unfamiliar CLI, check `musoq run --help` once before executing queries. Older evidence commands support `--format table` for display. Use the typed JSONL shown above for durable evidence, verification and machine consumers.
+For reading minimized, permitted results in the conversation, use `--format markdown` when supported. With an unfamiliar CLI, check `musoq run --help` once before executing queries. Older evidence commands support `--format table` for display. Use the typed JSONL shown above for durable evidence, verification and machine consumers.
 
-Preserve the JSONL stream and verify process success and its final completion outcome, not merely the presence of row frames. Here the exact row value should be `246.9000`. Saved queries read only explicitly bound observations; ordinary source providers and ambient clock/random/UUID functions are unavailable.
+For this fixture preserve the JSONL stream and verify process success and its final completion outcome, not merely the presence of row frames. Here the exact row value should be `246.9000`. Saved queries read only explicitly bound observations; ordinary source providers and ambient clock/random/UUID functions are unavailable.
 
 `rows` exposes `c0`, `c1`, etc., and zero-based `__captured_row`, preserving duplicate/unnamed original columns. Inspect original names/types through observation metadata. For heterogeneous values, use `evidence.cells('amount')`: `CapturedRow`, `ColumnOrdinal`, `Kind`, `ClrType`, `NullableValueType`, `ValueText`, and `ExactJson` expose the retained representation without coercion.
 
@@ -158,6 +158,6 @@ SQL and command links share a limit of 16 per assessment. Split larger arguments
 
 ## Qualification boundaries
 
-Retain code coordinates plus relevant bodies and assertions for repository analysis. `search.lines` can include line terminators; normalize framing only for comparisons with APIs that remove terminators, and preserve original evidence. Lexical hit counts do not establish semantic behavior or complete coverage.
+For repository analysis inspect code and assertions locally and retain only the necessary permitted excerpts and coordinates. `search.lines` can include line terminators; normalize framing only for comparisons with APIs that remove terminators, and preserve original evidence. Lexical hit counts do not establish semantic behavior or complete coverage.
 
-Preserve actual test output and artifacts when tests run; label any CSV/JSON projection with its transformation and source checksum. Focused test passes are not full-suite, release, arbitrary-provider, performance, or concurrency qualification. Source capture fingerprints identify inputs, not a cryptographic proof of source authenticity. Source coverage and applicability need separate evidence and scope.
+Preserve safe test output and artifacts when tests run, documenting any omissions; label any CSV/JSON projection with its transformation and source checksum. Focused test passes are not full-suite, release, arbitrary-provider, performance, or concurrency qualification. Source capture fingerprints identify inputs, not a cryptographic proof of source authenticity. Source coverage and applicability need separate evidence and scope.

@@ -26,7 +26,7 @@ When implementing in a checkout, supplementary guides include MusoqAutonomousPlu
 
 **Lifetime.** Separate clients from metadata; stream bounded chunks. Honor cancellation and dispose owned resources. A pooled buffer cannot be reused while a consumer still observes it.
 
-**Settings.** Declare phase/secret metadata and keep values out of SQL and diagnostics. Test missing settings and invalid values through actual compiled queries.
+**Settings.** Declare phase/secret metadata and keep values out of SQL and diagnostics. Resolve credentials through the execution context. Use synthetic settings for compiled queries covering missing and invalid values. Check that errors, traces and generated artifacts omit supplied values, connection strings and response bodies.
 
 **Verification.** Cover constructor/column discovery, rows, dynamic shape, parameters, nulls, cancellation, diagnostics, accepted/residual planning, ordering and slicing. A successful project build alone does not prove host compatibility.
 

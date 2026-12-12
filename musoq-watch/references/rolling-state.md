@@ -2,9 +2,11 @@
 
 Use rolling state when the question depends on previous captures, differences, or later replay. A plain repeated query does not need rolling SQL. Named state can retain committed action results even without rolling references.
 
+Project only permitted keys and measures inside each capture. Exclude sensitive fields before they enter the rolling history. A final aggregate, short retention period or output limit cannot remove fields from earlier snapshots. Avoid persistence when the task needs only a live result.
+
 ## Start with a bounded comparison
 
-The following action uses the built-in filesystem source, exposes a relation named `currentFiles`, and returns newly added text-file names. Save it as `added-files.sql` outside the watched inputs:
+Use this example only with safe filenames. For a count-only task, capture an aggregate instead of names. The following action uses the built-in filesystem source, exposes a relation named `currentFiles`, and returns newly added text-file names. Save it as `added-files.sql` outside the watched inputs:
 
 ```sql
 param(root: string)

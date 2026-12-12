@@ -25,9 +25,11 @@ Choose the answer, edit the linked SQL's root/scope/patterns, and run it. Known 
 
 ## Choose a source and preserve evidence
 
+Recipes returning snippets, captures, paths or malformed lines assume those values are safe to display. For confidential inputs, project counts or safe categories first. Inspect only necessary matches locally and keep rejected text out of diagnostics.
+
 `paths` traverses names; `files` emits matching files; `lines` emits physical lines with `LineText`; `matches` emits occurrences, coordinates, captures and optional context; `counts` reports per-file counts; `many` emits labeled occurrences. [many](../recipes/many.sql) counts occurrences per label. For unique files, first group by PatternId and Path, then count those rows. Repeating one pattern twice in a file cannot satisfy a two-topic question.
 
-Keep Path and LineNumber beside derived values when reporting evidence. `MatchText` is the matched substring, not the complete line. `Context` excludes the matching line; CROSS APPLY over empty context drops the match. Read an identified file directly for method/test bodies. Text co-occurrence, regex extraction and proximity identify lexical candidates; inspect signatures, helpers and assertions before making semantic claims.
+Use permitted path and line references or anonymous record IDs when reporting evidence. `MatchText` is the matched substring, not the complete line. `Context` excludes the matching line; CROSS APPLY over empty context drops the match. Inspect just the necessary method or test locally. Text co-occurrence, regex extraction and proximity identify lexical candidates; inspect signatures, helpers and assertions before making semantic claims.
 
 Coordinate ranking and pair classification are lexical answers. When the query supplies the requested coordinates and coverage without a diagnostic or contradiction, finish with those rows; another path query, full-file read or independent scan to recompute the same coordinates adds no behavioral evidence. Inspect bodies when interpreting behavior, and use [recovery](recovery.md) when results conflict with known evidence.
 
@@ -53,7 +55,7 @@ Scan `limits` constrain files, bytes, records, matches and in-flight/context out
 
 Require ScopeResolved, ScopeExhausted and CountsExact true, FilesFailed zero and Occurrences zero from `audit` before claiming absence. Audit the same pattern, text mode and scope as the claim. An empty preview, missing grouped label or old-without-new report is not a complete negative proof. Audit is a new scan, not certification of an earlier one.
 
-Candidate reports need no audit unless a complete absence claim is requested. Read selected files in full when classifying comments or executable code; those direct reads can answer their local content questions. Do not add a global negative scan to a request for lexical candidates.
+Candidate reports need no audit unless a complete absence claim is requested. Inspect enough authorized context locally to distinguish comments from executable code. If that context is restricted, qualify the classification. Do not add a global negative scan to a request for lexical candidates.
 
 Use one `param(...)` block for all runtime values, as in the whole-root recipe. For a hidden workflow audit, retain `hiddenEntries: true` and add `include: array { '.github/workflows/*.yml' }` to its scope; remove that include only when auditing the whole root. A zero-hit exact audit supports absence; a positive hit disproves it without requiring another evidence query unless locations are requested.
 

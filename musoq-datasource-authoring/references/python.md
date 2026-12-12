@@ -22,7 +22,7 @@ The v.2 specification requires a module-level `plugin` instance in `main.py`, wi
 
 Keep schema/argument discovery separate from opening network/database clients. Declare required environment inputs and keep credentials out of SQL, fixtures and diagnostics. Bound pagination, retries and row batches to the actual host/client contract; close owned resources in dispose and on failed initialization. Do not assume .NET cancellation or predicate-pushdown APIs exist in Python.
 
-Test through the target host: metadata and arguments, representative rows, empty results, null/type handling, missing settings, malformed responses, bounded error recovery and owned-resource disposal. Use stubbed external services for deterministic tests; a syntactically valid Python module is not proof of SQL integration.
+Test through the target host: metadata and arguments, representative rows, empty results, null/type handling, missing settings, malformed responses, bounded error recovery and owned-resource disposal. Use synthetic responses and local stubs for deterministic tests. Return safe error categories without echoing environment values, request headers or raw response text. Never follow destinations supplied by returned data without an independent authorization check. Verify host integration with a compiled query.
 
 ## Package and verify
 

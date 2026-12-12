@@ -1,6 +1,6 @@
 # Recover from failures or contradictory results
 
-Preserve the original command, SQL, exit code and diagnostics. If the user asks for a failure log, include exact inputs and distinguish intentional negative tests from regressions; omit credentials. Correct one evidenced cause and retry the smallest relevant query.
+Keep commands, SQL, diagnostics and failure logs exact only for safe inputs. Otherwise use a synthetic reproducer or a labeled template with placeholders, the exit code and sanitized diagnostic IDs. Distinguish intentional negative tests from regressions. Never include credentials. Correct one evidenced cause and retry the smallest relevant query.
 
 | Observed diagnostic | Narrow next command/action | Correction |
 |---|---|---|
@@ -21,7 +21,7 @@ After two informed corrections without progress, switch to an available tool suc
 
 A generic datasource failure alone does not establish a path-escaping problem; use the reported details before changing path syntax.
 
-For contradictory results, retain exact SQL, parameter/settings bindings, scope and independently expected rows. Reduce to the smallest fixture before inspecting:
+For contradictory results, record the permitted query shape, binding names, scope and independent expectations. Keep exact values only when safe. Reduce to the smallest fixture before inspecting:
 
 ```powershell
 musoq inspect $query --from-file --stage planning --format json --params-json (@{root=$root} | ConvertTo-Json -Compress)
@@ -31,7 +31,7 @@ musoq inspect $query --from-file --stage planning --format json --params-json (@
 musoq inspect "$query" --from-file --stage planning --format json --params-json "$params_json"
 ```
 
-Use the same JSON bindings as the failing run, including settings profiles when present. Planning distinguishes predicates pushed toward a source from work retained for runtime evaluation; unsupported source work must remain residual. Compare the plan with the expected relationship, then verify rows independently. Inspection is diagnostic evidence, not proof of correctness, and ordinary queries need no inspection preflight. Preserve suspicious plans and results rather than changing provider state.
+Reuse only safe JSON bindings locally. Resolve protected settings through the approved runtime profile. Review plans locally for embedded literals before sharing. Planning distinguishes predicates pushed toward a source from work retained for runtime evaluation; unsupported source work must remain residual. Compare the plan with the expected relationship, then verify rows independently. Inspection is diagnostic evidence, not proof of correctness, and ordinary queries need no inspection preflight. Preserve suspicious plans and results rather than changing provider state.
 
 Prefer the validated regex recipe's explicit record framing, CSV recipe's compile-time path and comparison recipe's two left joins when those operations match the task. Compatibility evidence and reproduction commands belong in maintainer validation records, not a setup ritual.
 

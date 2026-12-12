@@ -35,7 +35,7 @@ Some installations bind only the original partial-result columns (`ParsedFields`
 
 ## Narrow the failure
 
-Preserve exact SQL, parameters, original bytes/text, expected/actual rows, exit code, stdout/stderr, runtime identity and diagnostic IDs. First distinguish source/framing errors, schema grammar/binding errors, interpretation failures and internal engine errors. Read the specific diagnostic and specification section; correct one evidenced cause and rerun the smallest case.
+For synthetic fixtures preserve exact SQL, parameters, original bytes/text, expected/actual rows, exit code, stdout/stderr, runtime identity and diagnostic IDs. For protected inputs record only permitted structural differences, counts and sanitized diagnostics. Use invented values in reproductions. First distinguish source/framing errors, schema grammar/binding errors, interpretation failures and internal engine errors. Read the specific diagnostic and specification section; correct one evidenced cause and rerun the smallest case.
 
 Do not switch to Try-functions, lax substreams or broad optional fields merely to hide a mismatch. Reproduce suspicious engine behavior in a provider-independent literal fixture. Source-built tests qualify that checkout only; installed CLI runs qualify that installation only. Retain a minimal reproducer and any validated workaround; engine repair needs its own authorized task.
 

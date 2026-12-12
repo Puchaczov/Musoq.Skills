@@ -8,16 +8,16 @@ Inspect sample identities, sizes and permitted access before selecting a bounded
 
 Use the installed `musoq-investigation` skill for workspace creation, capture, reasoning, pinned evidence and continuation. Read its entrypoint and only the references needed for the current operation. Keep the workspace outside scanned inputs, and open a supplied workspace before creating another. If that skill is unavailable, discover `musoq investigation capabilities` and `musoq describe manual investigations-automation`; do not invent mutation contracts.
 
-Keep exact SQL/parameters, source paths and sizes, hashes of the bytes actually inspected, runtime identity (`musoq --version`), sample-selection notes and independent-check artifacts beside the workspace. For mutable sources, record the read time and ensure the hash describes the inspected bytes; hashing another read later does not establish their identity. Copy samples only when permitted. Record original and derived identities if an authorized transformation is needed.
+Keep only authorized details beside the workspace. Prefer safe SQL templates, anonymous sample IDs, sizes, permitted hashes of the bytes actually inspected, runtime identity (`musoq --version`), sample-selection notes and independent-check artifacts. For mutable sources, record the read time and ensure the hash describes the inspected bytes; hashing another read later does not establish their identity. Copy samples only when permitted. Record original and derived identities if an authorized transformation is needed.
 
 ## Propose, discriminate, retain
 
 1. Locate candidate boundaries using repeated markers, structural changes and record-size relationships. Compare aligned and unaligned samples; a repeated byte sequence may occur inside payloads.
 2. Write competing interpretations before probing: width/order/signedness, byte length versus element count, absolute versus relative offset, delimiter versus padding, tag versus flag, checksum versus unknown integer. State what observation would distinguish them.
 3. Use the smallest discriminating query and an independent calculation or decoder. Prefer samples where predictions differ; do not count agreement between two copies of the same schema as independent confirmation.
-4. Capture substantive SQL directly through `investigation capture`, avoiding a preceding `run` of the same observation. Capture scalar offsets, values, tags, lengths and input IDs when nested values cannot be retained. Full execution and full retention must both succeed before treating rows as retained evidence.
-5. Pin claims and assessments to exact observation versions/checksums through the investigation contracts. Separate observed facts from attributed hypotheses; preserve rejected candidates and counterexamples. Attach external decoder calculations as attributed artifacts/notes, not fabricated captured SQL observations.
-6. Grow the schema only after a hypothesis survives discriminating tests. Check held-out samples and rejection counts. Retain raw unexplained ranges rather than assigning invented semantics.
+4. Capture substantive SQL directly through `investigation capture`, avoiding a preceding `run` of the same observation. Capture only permitted scalar offsets, tags, lengths and anonymous input IDs when nested values cannot be retained. Full execution and full retention must both succeed before treating rows as retained evidence.
+5. Pin claims and assessments to exact observation versions/checksums through the investigation contracts. Separate observed facts from attributed hypotheses; preserve rejected candidates and counterexamples. Register safe external decoder checks as command evidence where available. Otherwise record an attributed note with limitations.
+6. Grow the schema only after a hypothesis survives discriminating tests. Check held-out samples and rejection counts. Describe unexplained ranges by offset and length without inventing semantics.
 
 For text, use record-family comparisons and held-out variants, not just a pattern that fits all sampled lines. For binary, validate lengths against the next boundary, offsets against their candidate origins, and counts against fully consumed records. A checksum hypothesis needs a specified algorithm, covered byte range and tests across changing samples; a single match is insufficient.
 
@@ -31,6 +31,6 @@ Retain both hypotheses. Request a different-sized sample, a controlled producer 
 
 ## Continue and finish honestly
 
-On continuation, recall the supplied workspace, expand relevant authored bodies and read pinned retained rows before trusting prior claims. Verify whether current inputs still match the recorded identities. New executions are new observations, even when SQL is unchanged.
+On continuation, recall the supplied workspace, expand relevant authored bodies and verify necessary pinned values locally before trusting prior claims. Verify whether current inputs still match the recorded identities. New executions are new observations, even when SQL is unchanged.
 
 Finish when requested fields and framing are supported on the agreed corpus, or record a bounded inconclusive outcome when progress needs new samples, producer knowledge or missing runtime support. Deliver SQL, permitted fixtures, expected results, layout notes, rejection counts, workspace location and unresolved questions. Do not make report publication a mandatory stage. Do not mark a still-active discovery finished just to export a report.

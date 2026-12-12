@@ -1,6 +1,17 @@
 # Data analysis
 
-Select the needed recipe, edit its inputs and run it. Replace small `values { ... }` fixtures with scoped sources when adapting joins and comparisons.
+Before replacing invented inputs with scoped sources, check which columns the recipe exposes. If only a duplicate count is needed, keep the keys inside the grouping step. This synthetic example returns one duplicate group without returning identifiers.
+
+```sql
+WITH repeated AS (
+ SELECT Count(*) AS Copies
+ FROM values { (Id: 10), (Id: 10), (Id: 20) } s
+ GROUP BY s.Id HAVING Count(*) > 1
+)
+SELECT Count(*) AS DuplicateGroups FROM repeated r
+```
+
+Use the detailed recipes only for permitted fields. Suppress small groups if the aggregate itself would reveal sensitive information.
 
 | Task | Executable SQL | Inputs to edit | Expected shape / fixture answer |
 |---|---|---|---|

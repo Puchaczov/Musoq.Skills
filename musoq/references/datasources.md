@@ -1,6 +1,8 @@
 # Discover and extend datasource capabilities
 
-Run a known query first. When a task needs unfamiliar or additional capabilities, discover the missing facts and reuse them within the session/instance. Refresh after provider installation or an instance change.
+Use generic capability names for registry searches. Keep private schemas, values and connection details out of searches. Source discovery may read data or contact the configured service. Limit discovery to the authorized source and minimize returned metadata.
+
+Run a known query first within that scope. When a task needs unfamiliar or additional capabilities, discover the missing facts and reuse them within the session/instance. Refresh after provider installation or an instance change.
 
 | Need | Command | What it establishes |
 |---|---|---|

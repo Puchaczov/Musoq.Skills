@@ -23,10 +23,10 @@ Use samples of every observed family, including missing fields, embedded delimit
 
 ## Infer logs as a draft
 
-Inspect `musoq infer logs --help` only for needed options. Bound sampling with `--sample-lines`; use `--no-llm --no-pager` for deterministic local inference. Save a generated query to a new path with `--save-script` when useful. Do not use `--run` merely to preview inference when the substantive execution should be captured as investigation evidence.
+Inspect `musoq infer logs --help` only for needed options. Bound sampling with `--sample-lines`; use `--no-llm --no-pager` for deterministic local inference. Use `--save-script` only when generated literals and examples are safe to retain. Do not use `--run` merely to preview inference when the substantive execution should be captured as investigation evidence.
 
-Review the draft against multiple line families and held-out inputs. Report sample selection and counts. An inferred query is a proposal, not an independently established layout. Model-backed `--llm` may send samples externally; use it only when authorized, and do not treat redaction as proof that sharing is permitted.
+Review the draft against multiple line families and held-out inputs. Report sample selection and counts. An inferred query is a proposal, not an independently established layout. Avoid `--llm` unless processing is verified local and authorized. Never send samples to an online service, even after redaction.
 
 ## Keep failures countable
 
-Use strict `Parse` to diagnose a specific record. Use `OUTER APPLY TryParse` for batch acceptance/rejection accounting; `CROSS APPLY` removes failures. Select a required non-null field as the success marker only when the schema guarantees it. If every field may legitimately be null, obtain an explicit success indicator with a verified partial-result form instead of guessing from nullable values. Preserve IDs and report accepted/rejected counts over the original framed input population.
+Use strict `Parse` to diagnose a specific record. Use `OUTER APPLY TryParse` for batch acceptance/rejection accounting; `CROSS APPLY` removes failures. Select a required non-null field as the success marker only when the schema guarantees it. If every field may legitimately be null, obtain an explicit success indicator with a verified partial-result form instead of guessing from nullable values. Use safe record identifiers and report accepted/rejected counts over the original framed input population.
