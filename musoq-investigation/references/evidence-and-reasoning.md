@@ -124,6 +124,38 @@ Serialize and invoke `musoq investigation assess --request-file <path>`. Disposi
 
 For replacement, use the current positive authored version instead of null, a new operation ID and current workspace revision. Preserve earlier versions and counterevidence. Replacing a claim flags dependent assessments for review; re-assess intentionally against the chosen version rather than rewriting history.
 
+## Link external checks
+
+Run the [external decimal example](external-evidence.md) in the same workspace before building the assessment above. For this comparison, write the claim as “The selected amount equals the expected decimal sum” and identify both operands in its scope. Verify the actual saved cell and both streams. After recording the command, refresh the workspace revision. Add this to the unsent assessment before serialization:
+
+```powershell
+$commandPin = @{resultId=$check.reference.id; version=$check.reference.version;
+    artifactSha256=$check.reference.artifactSha256; relation='supports'}
+$assessment.commandEvidence = @($commandPin)
+$assessment.title = 'Selected decimal agrees with the Python sum'
+$assessment.markdown = 'The captured cell and Python decimal addition both yield 123.4500.'
+```
+
+For a command-only claim such as “Python emitted the expected sum”, use the same command pin with `evidence=@()` (required empty SQL array). Set the title, scope, limitations and justification to match that check. Each new assessment needs fresh assessment and operation IDs and the current revision.
+
+If a second check disagrees, open its exact version and append its own pin with `relation='contradicts'`. Use `context` for relevant method details or failures that establish neither side. For example, with verified results in `$different` and `$diagnostic`:
+
+```powershell
+$assessment.commandEvidence += @(
+    @{resultId=$different.reference.id; version=$different.reference.version;
+      artifactSha256=$different.reference.artifactSha256; relation='contradicts'}
+    @{resultId=$diagnostic.reference.id; version=$diagnostic.reference.version;
+      artifactSha256=$diagnostic.reference.artifactSha256; relation='context'})
+$assessment.title = 'Decimal checks disagree'
+$assessment.disposition = 'inconclusive'
+$assessment.confidence = 'unrated'
+$assessment.markdown = 'The checks disagree. The diagnostic alone cannot establish why.'
+```
+
+Compare inputs, parsing and precision before resolving a discrepancy. Retain the original pins and explain any resolution in a new assessment version. A failed command can support a claim about failure. Python recalculating from Musoq rows checks the calculation but shares source lineage. Explain what each independent check actually establishes.
+
+SQL and command links share a limit of 16 per assessment. Split larger arguments into scoped assessments while keeping counterevidence visible.
+
 ## Qualification boundaries
 
 Retain code coordinates plus relevant bodies and assertions for repository analysis. `search.lines` can include line terminators; normalize framing only for comparisons with APIs that remove terminators, and preserve original evidence. Lexical hit counts do not establish semantic behavior or complete coverage.

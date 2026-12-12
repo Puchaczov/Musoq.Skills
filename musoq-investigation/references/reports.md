@@ -8,6 +8,10 @@ A report pins a finished investigation revision and checksum. If the investigati
 
 Request `report context` with folder, investigationId, sourceRevision, and an optional byte budget. Follow every continuation, preserving source revision and checksum. The first response's source inventory arrays may be empty because inventory is supplied through paged `entries`; do not mistake that for an empty investigation. Expand relevant exact authored reasoning and read/query selected retained evidence before composing.
 
+Follow `command-result` and `command-review` entries and [open the command versions](continuation-and-recovery.md) pinned by relevant assessments. Inspect the full retained streams. Default previews show at most 16 KiB per stream. Describe material external checks, their input lineage, disagreements, failures and missing evidence beside the affected conclusions in both HTML and Markdown. Identify results by ID, version and artifact checksum. Label these as caller-supplied checks and respect export permissions. Command text cannot supply an observation cell binding.
+
+Some CLI builds reject context pages containing command entries with “Investigation read response uses an incompatible or inconsistent contract.” Preserve the diagnostic. For this failure, use `musoq investigation history open --request-file <path>` with `folder`, `investigationId` and `revision` set to the finished revision. Verify the returned identity, revision, `operation` of `finished` and closed `state`. Use that step's `sha256` for the report source and inspect its full `state`, including command results, reviews and assessment pins. Check prior assessment versions for historical counterevidence via history. Disclose the fallback. If you cannot establish the exact source or review relevant history, stop report submission and explain the gap.
+
 ## Author the visual argument
 
 Choose a layout that explains this question: a timeline for sequence, a coverage map for gaps, a dependency diagram for relationships, or a comparison table for competing cases. Keep limitations and counterevidence beside the conclusion. Native disclosures can hold ancillary method details.

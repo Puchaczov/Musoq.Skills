@@ -1,6 +1,6 @@
 ---
 name: musoq-investigation
-description: 'Create, continue, and report durable Musoq investigations with retained query evidence, scoped claims, assessments, and pinned history. Use when the user wants an investigation workspace, saved evidence, continuation across sessions, or an evidence-backed investigation report. Ordinary one-off SQL searches and generic debugging without durable evidence belong to the musoq skill.'
+description: 'Create, continue, and report durable Musoq investigations with retained query and external command evidence, scoped claims, assessments, and pinned history. Use when the user wants an investigation workspace, saved evidence, continuation across sessions, or an evidence-backed investigation report. Ordinary one-off SQL searches and generic debugging without durable evidence belong to the musoq skill.'
 ---
 
 # Keep an investigation that another session can continue
@@ -18,11 +18,16 @@ Use Musoq's investigation workspace as the record of observations and attributed
 - For repository conclusions, record HEAD and relevant worktree state. Distinguish inspected source, installed-runtime behavior, and source-built tests; a passing installed query does not qualify another checkout.
 - Check `musoq investigation capabilities` once for the current installation. It already emits JSON. For an unfamiliar operation, use `musoq describe command investigation <path>` or native help; do not invent flags or request fields.
 
+## Retain checks that affect conclusions
+
+Preserve each material execution as it happens, including discovery that becomes evidence, independent checks, contradictions and informative failures. Use `investigation capture` for source SQL and derive durable results from saved rows. For Python, shell commands, Git, tests and other external tools, plan stream capture **before running** and register the actual result with `investigation command record`. Preserve executed scripts and input identities. Routine navigation needs no record. Keep authored interpretation in claims, assessments and notes.
+
 ## Read only the relevant workflow
 
 | Task | Guidance |
 | --- | --- |
 | Start a workspace, capture SQL, query saved rows, derive evidence, write claims or assessments | [Evidence and reasoning](references/evidence-and-reasoning.md) |
+| Run or retain an external check, preserve scripts, handle missing or sensitive output | [External evidence](references/external-evidence.md) |
 | Resume work, expand history, inspect a stopped attempt, review applicability, import evidence | [Continuation and recovery](references/continuation-and-recovery.md) |
 | Compose, correct, validate, or publish an evidence-backed report | [Reports](references/reports.md) |
 
@@ -49,6 +54,8 @@ Preserve stdout, stderr, and exit status before parsing or rejecting a response.
 Use existing authorization for source effects, cross-investigation reuse, or payload deletion. Investigation scope does not authorize fixes, releases, or external sharing. Do not add a blanket permission question to ordinary authorized work.
 
 ## Finish at the requested boundary
+
+Before finishing, compare the checks behind each conclusion with its pinned SQL and command evidence. Include contrary results and failures. Account for missing checks in attributed notes, qualify affected claims and disclose gaps in the handoff and any report.
 
 For a completed investigation, record an attributed outcome and explicit remaining unknowns, including an inconclusive outcome when appropriate. Do not finish work that is still ongoing solely to produce a report. Resume through `reopen` when further investigation is needed.
 

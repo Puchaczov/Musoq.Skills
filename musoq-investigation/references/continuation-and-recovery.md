@@ -7,7 +7,8 @@ Read `musoq describe manual investigations-recall` for bounded recall, `investig
 1. Run `musoq investigation open <absolute-folder>` and verify identity, scope, status, current revision and pending attempts. Opening is a read, not a repair.
 2. Use `musoq investigation recall <folder> --id <id> --budget-bytes 16384`. Follow every continuation. Check `hasMore`, omissions, and the pinned revision before claiming complete metadata recall.
 3. Expand relevant authored notes, claims, and assessments using `reasoning open --kind ... --item-id ... --version ...`. Inspect pinned observations and query needed retained rows before relying on conclusions.
-4. Preserve counterevidence, review warnings, limitations and remaining unknowns. Decide whether the user needs a read, further investigation, or a report; do not reopen merely to read history.
+4. Inspect `commandResults` and `commandReviews` from the opened workspace and each relevant assessment's `commandEvidence`. Follow [command open](external-evidence.md) with the pinned resultId and version, even after replacement. Compare the returned artifactSha256 with the assessment pin and require verified output before relying on the streams. Read the invocation, script and input references, exit status, both streams and applicability. Never rerun a command just to recover history.
+5. Preserve counterevidence, review warnings, limitations and remaining unknowns. Decide whether the user needs a read, further investigation, or a report; do not reopen merely to read history.
 
 Recall is metadata, not the full authored text or evidence. A complete recall is not an independent observation. Continuations remain tied to their original revision after later edits; do not merge pages from different source pins.
 
@@ -42,6 +43,10 @@ If a complete item cannot fit, increase the supported byte budget; do not silent
 For a stopped capture, inspect first, establish that its writer is stopped, then use `observation recover` with the current workspace revision, capture ID and a saved operation identity. Recovery never reruns the query. It can publish a valid sealed result or record interrupted/unavailable retention. It rejects an active writer. An unknown execution is not proof of zero source rows; a failed replacement leaves the prior current observation intact.
 
 On `INVESTIGATION_CONFLICT`, reopen and review concurrent state. On corruption/checksum errors, preserve the folder and report the affected pin or artifact; do not edit manifests, discard evidence, or attempt silent repair. If no immutable original result exists, promotion reports `ORIGINAL_RESULT_UNAVAILABLE`; a new source execution needs explicit capture and a distinct identity.
+
+## Review command results
+
+When reassessing applicability, check for `command.review` and inspect `musoq describe command investigation command review`. Pin the exact result ID, version and checksum and attribute the reason. Review and replacement flag dependent assessments. Inspect the older pin and reassess explicitly. Deleted output leaves history and metadata only. Disclose missing or unverifiable payloads and follow the [retention fallback](external-evidence.md#when-exact-retention-fails). Deletion requires explicit authorization.
 
 ## Applicability, imports, and deletion
 
