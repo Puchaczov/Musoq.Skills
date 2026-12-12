@@ -17,7 +17,21 @@ Keep commands, SQL, diagnostics and failure logs exact only for safe inputs. Oth
 | Successful exit but rows contradict known evidence | Minimize the query and inspect its planning with the same inputs | Compare expected/actual rows and pushed/residual predicates; preserve a reproducer |
 | Malformed CSV/JSON/text/bytes | Read the source-level diagnostic as well as the wrapper | Correct the input or explicitly account for rejected rows |
 
-After two informed corrections without progress, switch to an available tool such as direct file reads, Git, rg or a data parser. State the fallback and any lost completeness. Do not repeatedly widen scans or repeat an unchanged failure.
+## When the query succeeds but the answer looks wrong
+
+Read warnings alongside the result. Pick one check for the observed symptom.
+
+| Symptom | Smallest check | Correction and confirmation |
+|---|---|---|
+| Unexpectedly empty search | Check the absolute root and enumerate [paths](../recipes/paths.sql) with exactly the original scope | Correct the specific glob, ignore or case setting. Confirm a known eligible file and match before interpreting zero hits. |
+| Nested file missing | Compare the expected path with `src/*.cs` | Include `src/**/*.cs` alongside the direct glob when both are intended. Verify one example from each level. |
+| Zero hits with a warning | Inspect the [audit flags](search.md#absence-and-recovery) | A missing root can return exit 0, zero failed files and zero hits with `Resolved=false`. Correct the root and repeat the scoped audit. If incomplete, report the gap. |
+| Unexpected duplicates | Compare counts by key on each side before joining, or by path and label before grouping | Choose the intended unit. Two hits for one label still represent one topic. Verify per-key multiplicity and totals after correction. See [data analysis](data.md). |
+| Slow scan | Check globs and repeated source references before inspecting plans | Narrow authorized inputs or combine related patterns in `search.many`. Compare grouped results on the same small fixture. Disclose reduced coverage. |
+| Excessive output | Check projected fields, context expansion and row width | Return counts or ranked coordinates. Confirm totals remain available independently of the preview and suppress raw fields. |
+| Contradictory results | Compare source identity, read time, parameters and scope | Align inputs and test a minimal case against an independent expectation. If still inconsistent use the planning check below. |
+
+After two informed corrections without progress, switch to an available, permitted tool such as direct file reads, Git, rg or a data parser. If restricted to Musoq, report the unresolved limitation when no supported route remains. State the fallback and any lost completeness. Do not repeatedly widen scans or repeat an unchanged failure.
 
 A generic datasource failure alone does not establish a path-escaping problem; use the reported details before changing path syntax.
 

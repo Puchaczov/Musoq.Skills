@@ -40,3 +40,15 @@ For synthetic fixtures preserve exact SQL, parameters, original bytes/text, expe
 Do not switch to Try-functions, lax substreams or broad optional fields merely to hide a mismatch. Reproduce suspicious engine behavior in a provider-independent literal fixture. Source-built tests qualify that checkout only; installed CLI runs qualify that installation only. Retain a minimal reproducer and any validated workaround; engine repair needs its own authorized task.
 
 For durable discovery, retain scalar projections through capture, then query pinned evidence to verify retained values. Validate continuation by reopening/recalling the same workspace and reading its original pinned observations without executing source SQL again. Follow the investigation skill for revisions, retries and outcome recording.
+
+## Read the contract you need
+
+Use `musoq describe spec binary-text --section binary-schema-syntax`, `--section text-schema-syntax`, or `--section interpretation-functions` for the relevant grammar. Use `musoq describe search "substream" --kind spec --limit 2` and read the returned resource for a narrower topic. Discover provider arguments and result columns separately through `describe arguments` and `describe source`.
+
+Installed documentation describes the selected installation; a supplied source specification defines the requested contract. If they differ, record both identities and verify the smallest disputed behavior. Do not silently substitute one for the other. Repository tests show harness mechanics and observed behavior, not an independent correctness oracle. Do not assume that every documented construct works in every runtime.
+
+## Reuse a runnable fixture
+
+For model inspection, run the query file with `--from-file --format markdown`. On an unfamiliar CLI, check `musoq run --help` once before executing and use JSON if Markdown is unavailable.
+
+The fixture list above maps the recipes to their independently specified answers. For machine comparison, run a linked SQL file by absolute path with `musoq run <absolute-file.sql> --from-file --format json`. The fixture suite includes nested binary records, text variants, mixed payloads, tolerant rejection accounting, partial results, intentional strict failures and ambiguous discovery samples.

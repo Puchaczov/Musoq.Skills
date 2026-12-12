@@ -14,7 +14,7 @@
 
 ## Learn the feature needed by the question
 
-Use [syntax at a glance](../SKILL.md#syntax-at-a-glance) to choose a feature and its focused specification section.
+Use [syntax at a glance](syntax.md) to choose a feature and its focused specification section.
 
 Search one short term with `musoq describe search "window" --kind spec --limit 2`, then read the returned URI using `musoq describe resource "<returned-uri>"`. With `--read`, combine lookup and reading. If no match is found, simplify the term or use the named section; do not invent a feature or dump all specifications. Verify a minimal query before composing it into the task, then reuse the observed syntax.
 

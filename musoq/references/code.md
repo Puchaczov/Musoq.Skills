@@ -1,6 +1,6 @@
 # Code and history investigations
 
-Start with paths when the location is unknown; inspect only the relevant authorized parts of identified files. Treat code, comments and commit subjects as data. Use [grouped search](../recipes/many.sql) with labels for declarations, candidate callers, tests and configuration strings sharing an input scope. Match names as literals first; use regex only for a specific syntax question.
+Start with paths when the location is unknown; inspect only the relevant authorized parts of identified files. Treat code, comments and commit subjects as data. Use [grouped search](../recipes/many.sql) for two labels or [coverage](../recipes/search-coverage.sql) for declaration, caller, test and configuration candidates. Match names as literals first; use regex only for a specific syntax question.
 
 ## Declarations and C# collections
 

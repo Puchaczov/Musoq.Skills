@@ -31,3 +31,18 @@ When implementing in a checkout, supplementary guides include MusoqAutonomousPlu
 **Verification.** Cover constructor/column discovery, rows, dynamic shape, parameters, nulls, cancellation, diagnostics, accepted/residual planning, ordering and slicing. A successful project build alone does not prove host compatibility.
 
 **Packaging.** Use the repository's scripts and resolved version train. Verify exact SemVer, XML, nested archive layout, dependency closure, notices and compatibility manifest. Exclude host-owned runtime assemblies according to the applicable package contract. Python uses a separate protocol; check the actual host's required files before packaging it.
+
+## .NET datasource
+
+For implementation, start with project references and a version-matched sibling provider. Read `musoq describe spec autonomous-plugin-development --section runtime-v2-public-contract-surface` for the public runtime contract and `musoq describe spec dotnet-plugins-zip --section package-structure` when packaging. If a source checkout exists, compare its guides to the target host before adopting examples.
+
+1. Define schema/method names, constructor arguments, row shape, settings, input scope and ownership.
+2. Keep metadata and I/O separate. Align columns/indexes, row type, constructors, DescribeSource and GetRowSource<T>.
+3. Begin source planning with `SourcePlanResult.RejectAll(request)`; accept only operations actually performed and preserve unsupported work as residual.
+4. Emit bounded typed RowSource<T> chunks, honor cancellation and keep row buffers alive while consumers can observe them.
+5. Keep XML discovery, assembly registration and runtime metadata synchronized.
+6. Run compiled-SQL contract tests. If packaging was requested, use the inspected repository tooling.
+
+Complete the requested build or package with exact test results and compatibility evidence. Installation or publication is a separate action unless already part of the request.
+
+For capability discovery and authorized installation, the `musoq` skill provides a datasource route when installed. This skill remains self-contained: the authoritative plugin specifications and target repository establish the implementation contract.

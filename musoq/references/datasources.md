@@ -38,3 +38,16 @@ Read-only investigation permits discovery and preparing commands, not installati
 Consider a plugin when a recurring domain adapter or external system is not served by existing sources. Choose Python for a straightforward adapter supported by the host's Python contract; choose .NET for typed runtime integration, dependencies or demanding execution/planning requirements. An unfamiliar one-off log format alone is not a reason to build a plugin.
 
 Use `musoq-datasource-authoring` when available. Otherwise discover the relevant contract with `musoq describe spec python-plugins-zip` or `musoq describe spec autonomous-plugin-development`, then read necessary sections and version-matched examples. The CLI's Python `data-sources create` template is not a .NET scaffolder. Building, importing and publishing are distinct operations; complete only the requested ones.
+
+## Discover only what is missing
+
+Choose one narrow command for the missing fact:
+
+- Source argument shape: `musoq describe arguments search.many --filter patterns`.
+- Actual result columns: `musoq describe source "separatedvalues.comma('orders.csv', true, 0)" --top-level-only`.
+- One function family: `musoq describe functions system --filter Split`.
+- An unfamiliar language feature: `musoq describe search "window" --kind spec --limit 2`, then `musoq describe resource "<returned-uri>"`. On a CLI with `--read`, use `musoq describe search "window" --kind spec --read` instead. See [syntax at a glance](syntax.md) for feature names and focused specification sections.
+- An unfamiliar task recipe on a CLI with `--read`: `musoq describe search "files grouped patterns" --kind recipe --read`.
+- A known recipe or section: `musoq describe recipe cookbook-query-files` or `musoq describe spec language --section recursive-ctes-and-limitations`.
+
+For unfamiliar public contracts, search a short term such as `SourcePlanResult`, `IChunkWriter` or `plugin cancellation`. Select a section using its title, excerpt and match metadata, then follow its read action; a matching resource must contain the needed contract. Keep exact links for known workflows. Learn unfamiliar syntax from the relevant spec section, verify a minimal query, then reuse it. Provider argument/column discovery is separate from language specifications. Use [recovery](recovery.md) for failures or contradictory results.

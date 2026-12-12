@@ -73,3 +73,5 @@ musoq watch filesystem $watchRoot --include '*.txt' --initial --fail-fast run $a
 ```
 
 Pass JSON as one argument; do not manually double backslashes before serialization. Keep intentional SQL text/regex escapes unchanged. `TAKE` bounds returned rows and may still require scanning, sorting, or aggregating the whole scoped source. Apply the same execution ceilings and repeatable-input requirements as an ordinary `run` action.
+
+Run a known example directly. For an unfamiliar option, read only the relevant `musoq watch <route> --help`. For a missing workflow, use a focused search such as `musoq describe search 'durable rolling state' --kind manual --read`; follow the returned resource rather than guessing manual section IDs. Empty ordinary function discovery is not proof that a Watch-only rolling source is unavailable.

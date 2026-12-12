@@ -1,24 +1,28 @@
 # Answer investigation questions with Search
 
-Choose the answer, edit the linked SQL's root/scope/patterns, and run it. Known recipes need no catalog preflight. Use absolute roots when resolution is uncertain.
+Choose the output below. Bind the declared parameters with [one JSON object](execution.md). For example, pass `{"root":"/repo","oldPattern":"Legacy(","newPattern":"Current("}` to the migration recipe. Review the default scope before running. Only edit a copy for changes beyond the declared inputs.
 
-| Question | Executable SQL | Edit | Output meaning |
+- Bind `includeGlob` for direct files. When present, `nestedGlob` independently adds descendants. Override both when retargeting. Review exclusions (`objGlob`, `binGlob` and sometimes `generatedGlob`). Coverage adds `testGlob`, `nestedTestGlob` and `configGlob`.
+- [Many](../recipes/many.sql) takes `firstPattern` and `secondPattern` with distinct `firstLabel` and `secondLabel`. Both, migration and ranked keep stable `old` and `new` labels. Use distinct patterns to test distinct concepts.
+- A single glob such as `src/*.cs` omits nested files. To include both scopes in a single-glob template, adapt its array as in [paths](../recipes/paths.sql). Keep both scopes in any follow-up audit.
+
+| Question | SQL | Bind or adapt | Output meaning |
 |---|---|---|---|
 | Which paths should I open? | [paths](../recipes/paths.sql) | root, include/exclude | Eligible paths without content search |
-| Which files contain a literal? | [files](../recipes/files.sql) | literal, scope | Distinct matching paths |
-| Where are matching lines? | [lines](../recipes/lines.sql) | literal, scope | Path, line number, full line text |
-| Where are declarations, calls, tests and configuration candidates? | [coverage](../recipes/search-coverage.sql) | labels, literals, source/test/config scope | Occurrences per topic/path |
-| Which files contain both concepts? | [both](../recipes/search-both.sql) | two labels/literals, scope | Paths with two distinct topic labels |
-| Where is an old API present without its replacement? | [migration](../recipes/search-migration.sql) | old/new literals, scope | Candidate paths, including comments/strings |
-| What values occur in matching records? | [captures](../recipes/search-captures.sql) | regex/group name, scope | Counts per named capture value |
-| What are the first two locations per topic? | [ranked evidence](../recipes/search-ranked.sql) | root parameter, labels, order, cap | Deterministic locations and match text per topic |
+| Which files contain a literal? | [files](../recipes/files.sql) | `needle`, scope | Distinct matching paths |
+| Where are matching lines? | [lines](../recipes/lines.sql) | `needle`, scope | Path, line number, full line text (can include the line ending) |
+| Where are declarations, calls, tests and configuration candidates? | [coverage](../recipes/search-coverage.sql) | `declarationPattern`, `callPattern`, `testPattern`, `configurationPattern` | Occurrences per topic/path |
+| Which files contain both concepts? | [both](../recipes/search-both.sql) | `oldPattern`, `newPattern`, scope | Paths with two distinct topic labels |
+| Where is an old API present without its replacement? | [migration](../recipes/search-migration.sql) | `oldPattern`, `newPattern`, scope | Candidate paths, including comments/strings |
+| What values occur in matching records? | [captures](../recipes/search-captures.sql) | `expression`, `groupName`, scope | Counts per named capture value |
+| What are the first locations per topic? | [ranked evidence](../recipes/search-ranked.sql) | `oldPattern`, `newPattern`, positive `perTopic` (default 2) | Deterministic locations and match text per topic |
 | Which occurrences are nearby in the same file? | [proximity](../recipes/search-proximity.sql) | literals, line/gap window, small scope | Same-file bounded candidate pairs |
 | Which same-file pairs fall outside that relationship? | [outside proximity](../recipes/search-proximity-outside.sql) | literals, permitted bounds, small scope | Pairs rejected by NOT; preview rather than absence proof |
 | What do matching log lines mean? | [search then parse](../recipes/search-logs.sql) | prefilter, text schema, scope | Parsed fields and raw malformed candidates |
-| How many matches, including zero per file? | [counts](../recipes/counts.sql) | literal, scope | Per-file occurrence totals |
+| How many matches, including zero per file? | [counts](../recipes/counts.sql) | `needle`, scope | Per-file occurrence totals |
 | What surrounds a match? | [context](../recipes/context.sql) | path, literal, before/after | Neighbor lines; matching line is separate |
 | Do hidden workflows run tests? | [hidden](../recipes/hidden.sql) | workflow glob, literal | Matching paths with hidden traversal enabled |
-| Is a pattern absent from this exact scope? | [absence](../recipes/absence.sql) | literal, complete scope | Resolution, exhaustion, exactness, failures, hits |
+| Is a pattern absent from this exact scope? | [absence](../recipes/absence.sql) | `needle`, complete scope | Resolution, exhaustion, exactness, failures, hits |
 | Is it absent across the whole root, including hidden/ignored entries? | [whole-root audit](../recipes/search-audit-all.sql) | root, needle as JSON | Complete audit fields with both exclusions explicitly disabled |
 | Which nonempty C# paths qualify before scanning? | [metadata](../recipes/search-metadata.sql) | extension, size, globs | Eligible path manifest |
 | How do I pass Unicode, quotes or dollar signs? | [literal parameter](../recipes/literal-parameter.sql) | root/needle as JSON | Matching coordinates with values bound as data |

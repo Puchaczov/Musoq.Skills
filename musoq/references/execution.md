@@ -43,16 +43,18 @@ Use `param(...)` for runtime inputs supported by a source. Keep compile-time pat
 
 ## Bash
 
-Bash equivalents:
+For dynamic Bash inputs, use a local JSON serializer (Python 3 here, set `PYTHON=python` if needed). Use the same literal-parameter query as above. The final example takes JSON from stdin.
 
 ```bash
 query=$(realpath -- query.sql)
-musoq run "$query" --from-file --format markdown
-musoq run "$query" --from-file --params-json '{"root":"./repo","needle":"café O'"'"'Brien"}' --format markdown
+root=$(realpath -- ./repo)
+needle="café O'Brien"
+bindings=$("${PYTHON:-python3}" -c 'import json,sys; print(json.dumps(dict(root=sys.argv[1], needle=sys.argv[2])))' "$root" "$needle") &&
+  musoq run "$query" --from-file --params-json "$bindings" --format markdown
 json_query=$(realpath -- json-paths.sql)
 printf '%s' '{"user":{"name":"Ada"},"tags":["docs"]}' | musoq run "$json_query" --from-file --format markdown
 ```
 
-For dynamic Bash parameters, use the environment's JSON serializer and pass the resulting JSON as one argument. A quoted heredoc `<<'SQL'` preserves SQL dollar signs.
+A quoted heredoc `<<'SQL'` preserves SQL dollar signs.
 
 Select safe fields before running. Filter errors locally too. Markdown and JSON can both expose sensitive values. For model inspection of the minimized result, request Markdown explicitly, including in a terminal. For an unfamiliar CLI, check `musoq run --help` once before execution and use JSON if Markdown is unavailable. Use `--format json` for pipelines, programmatic assertions and JSON artifacts. Input parameters and stdin retain the JSON required by the query. Check process exit status before consuming output. `TAKE` limits returned rows, not necessarily provider input work. A grouping/sort can still consume the full scoped source. Source discovery can read input to infer shape.

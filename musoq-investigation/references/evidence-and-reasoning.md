@@ -161,3 +161,21 @@ SQL and command links share a limit of 16 per assessment. Split larger arguments
 For repository analysis inspect code and assertions locally and retain only the necessary permitted excerpts and coordinates. `search.lines` can include line terminators; normalize framing only for comparisons with APIs that remove terminators, and preserve original evidence. Lexical hit counts do not establish semantic behavior or complete coverage.
 
 Preserve safe test output and artifacts when tests run, documenting any omissions; label any CSV/JSON projection with its transformation and source checksum. Focused test passes are not full-suite, release, arbitrary-provider, performance, or concurrency qualification. Source capture fingerprints identify inputs, not a cryptographic proof of source authenticity. Source coverage and applicability need separate evidence and scope.
+
+For a complete runnable client example, read `musoq describe manual investigations-automation`. Treat installed documentation as the version authority; this skill supplies workflow decisions rather than a copy of every contract. If using MCP or REST, discover their advertised schemas instead of mechanically translating CLI flags. REST/MCP folder addresses are absolute.
+
+## Keep evidence and interpretation separate
+
+- Require successful execution, completed capture, and full retention before relying on a table. Process success alone is insufficient. Metadata inspection reports `payloadIntegrity: not-checked`; query retained evidence to validate the chunks it consumes.
+- A retained result establishes what that execution emitted. Source coverage and current applicability remain unknown unless independently established. A summary, imported copy, or shared execution lineage is not independent corroboration.
+- Use scoped claims and assessments with explicit author/role, pinned evidence relationships, limitations, and unknowns. Preserve competing and rejected interpretations. Store concise authored justifications, not private chain-of-thought. Confidence labels are judgments, not probabilities or human approval.
+- Keep authorized evidence in the workspace and show minimized summaries. Text-search matches locate candidate code; inspect the necessary implementation and assertions locally before interpreting behavior.
+- Keep exact SQL separately for replay only when safe. Otherwise retain a labeled template with placeholders. Safe query displays withhold literals and parameters; request files and response logs may contain sensitive inputs even when safe displays do not.
+
+## Finish at the requested boundary
+
+Before finishing, compare the checks behind each conclusion with its pinned SQL and command evidence. Include contrary results and failures. Account for missing checks in attributed notes, qualify affected claims and disclose gaps in the handoff and any report.
+
+For a completed investigation, record an attributed outcome and explicit remaining unknowns, including an inconclusive outcome when appropriate. Do not finish work that is still ongoing solely to produce a report. Resume through `reopen` when further investigation is needed.
+
+Reports are appropriate when requested or needed for the deliverable; they are not mandatory. Local publication creates files, not an upload. Return the result, qualification limits, workspace location, and any requested exports. Report which checks actually ran; never imply human approval or full-suite qualification from focused tests.
