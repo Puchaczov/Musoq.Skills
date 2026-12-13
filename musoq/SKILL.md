@@ -51,6 +51,7 @@ Adapt scope to the actual tree. Bind paths as data. For embedded Windows paths u
 | CSV totals, JSON, joins or duplicates? | [Aggregate CSV](recipes/csv-totals.sql) or [data analysis](references/data.md) |
 | CTEs, pivots or nested sources? | [Composition](references/composition.md) |
 | Parse logs or binary records? | [Small layouts](references/interpret.md) or `musoq-interpretation` for schema work |
+| Investigate .NET traces, heap retention or performance regressions? | `musoq-dotnet-diagnostics` for offline `dotnet` analysis |
 | Reuse or monitor a query? | [Tools](references/tools.md), `musoq-watch` or [Watch basics](references/watch.md) |
 | Missing provider or plugin request? | [Discovery](references/datasources.md) or `musoq-datasource-authoring` for implementation |
 
