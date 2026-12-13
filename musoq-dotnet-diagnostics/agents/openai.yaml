@@ -1,4 +1,0 @@
-interface:
-  display_name: "Musoq .NET Diagnostics"
-  short_description: "Investigate .NET traces, heap retention and regressions"
-  default_prompt: "Use $musoq-dotnet-diagnostics to compare two local .NET captures, check coverage and explain what changed."
